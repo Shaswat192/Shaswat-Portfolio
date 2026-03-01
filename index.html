@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shaswat Pradhan | AI & ML Engineer</title>
+    <meta name="description"
+        content="Portfolio of Shaswat Pradhan — Data Analytics and Machine Learning enthusiast skilled in Python, ML, and computer vision." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ===== CURSOR ===== -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- ===== LOADING SCREEN ===== -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-ring"></div>
+            <div class="loader-text">Initializing<span class="dots">...</span></div>
+        </div>
+    </div>
+
+    <!-- ===== PARTICLES CANVAS ===== -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">
+            <span class="logo-bracket">&lt;</span>
+            <span class="logo-name">SP</span>
+            <span class="logo-bracket">/&gt;</span>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+            <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+            <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+            <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+            <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+            <li><a href="#resume" class="nav-link" data-section="resume">Resume</a></li>
+            <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                <span>Open to Opportunities</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="hero-greeting">Hi, I'm</span>
+                <span class="hero-name glitch" data-text="Shaswat Pradhan">Shaswat Pradhan</span>
+            </h1>
+            <div class="hero-subtitle-wrap">
+                <span class="hero-subtitle-static">I build &nbsp;</span>
+                <span class="hero-typewriter" id="typewriter"></span>
+                <span class="typewriter-cursor">|</span>
+            </div>
+            <p class="hero-desc">
+                Data Analytics &amp; Machine Learning enthusiast crafting intelligent solutions
+                through clean code and data-driven insights. Currently pursuing B.Tech in
+                <strong>Computer Science (AI &amp; ML)</strong>.
+            </p>
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+                        <polyline points="13 2 13 9 20 9" />
+                    </svg>
+                    View Projects
+                </a>
+                <a href="#contact" class="btn btn-ghost">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                        <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                    Get In Touch
+                </a>
+                <a href="assets/resume.pdf" download="Shaswat_Pradhan_Resume.pdf" class="btn btn-resume">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    Download CV
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-num">4+</span>
+                    <span class="stat-label">ML Projects</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-num">5+</span>
+                    <span class="stat-label">Technologies</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-num">3rd</span>
+                    <span class="stat-label">Year B.Tech</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="avatar-container">
+                <div class="avatar-ring ring-1"></div>
+                <div class="avatar-ring ring-2"></div>
+                <div class="avatar-ring ring-3"></div>
+                <div class="avatar-img-wrap">
+                    <img src="assets/profile.jpg" alt="Shaswat Pradhan" class="avatar-img" id="avatarImg"
+                        onerror="this.style.display='none';document.getElementById('avatarFallback').style.display='flex'" />
+                    <div class="avatar-fallback" id="avatarFallback">SP</div>
+                </div>
+                <div class="avatar-badges">
+                    <div class="float-badge badge-python">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="#3776AB">
+                            <path
+                                d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.963 3.403 5.963h2.031v-2.867s-.109-3.403 3.347-3.403h5.766s3.236.052 3.236-3.13V3.13S18.28 0 11.914 0zm-3.2 1.814a1.044 1.044 0 1 1 0 2.088 1.044 1.044 0 0 1 0-2.088z" />
+                            <path
+                                d="M12.086 24c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.121S24 18.211 24 12.031c0-6.18-3.403-5.963-3.403-5.963h-2.031v2.867s.109 3.403-3.347 3.403H9.453s-3.236-.052-3.236 3.13v5.402S5.72 24 12.086 24zm3.2-1.814a1.044 1.044 0 1 1 0-2.088 1.044 1.044 0 0 1 0 2.088z" />
+                        </svg>
+                        Python
+                    </div>
+                    <div class="float-badge badge-ml">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#a855f7" stroke-width="2">
+                            <circle cx="12" cy="12" r="3" />
+                            <path
+                                d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                        </svg>
+                        ML
+                    </div>
+                    <div class="float-badge badge-cv">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#06b6d4" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" />
+                            <path d="M8 21h8M12 17v4" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg>
+                        CV
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span>Scroll Down</span>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">01 / About</span>
+                <h2 class="section-title">Who I Am</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-grid">
+                <div class="about-text reveal-left">
+                    <p class="about-lead">
+                        I'm a passionate <span class="highlight">Data Analytics and Machine Learning</span> enthusiast
+                        with hands-on experience in Python, model development, and data-driven problem solving.
+                    </p>
+                    <p class="about-body">
+                        I've implemented classification and segmentation projects and possess a strong understanding
+                        of algorithms and analytical thinking. I'm a quick learner, adaptable, and committed
+                        to delivering high-quality technical solutions.
+                    </p>
+                    <div class="about-details">
+                        <div class="detail-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6366f1"
+                                stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                            <span>Balasore, Odisha, India</span>
+                        </div>
+                        <div class="detail-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6366f1"
+                                stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,13 2,6" />
+                            </svg>
+                            <a href="mailto:shaswatpradhan192@gmail.com">shaswatpradhan192@gmail.com</a>
+                        </div>
+                        <div class="detail-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6366f1"
+                                stroke-width="2">
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.6 19.79 19.79 0 0 1 1.58 5 2 2 0 0 1 3.55 2.8l3-.65a2 2 0 0 1 2 1.22l1.37 3.22a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45l3.22 1.37a2 2 0 0 1 1.22 2.06z" />
+                            </svg>
+                            <span>+91 7326839749</span>
+                        </div>
+                        <div class="detail-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="#0077b5">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
+                            </svg>
+                            <a href="https://www.linkedin.com/in/shaswat-pradhan-943114335"
+                                target="_blank">linkedin.com/in/shaswat-pradhan</a>
+                        </div>
+                        <div class="detail-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6366f1"
+                                stroke-width="2">
+                                <path
+                                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                            </svg>
+                            <a href="https://github.com/Shaswat192" target="_blank">github.com/Shaswat192</a>
+                        </div>
+                        <div class="detail-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6366f1"
+                                stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                            </svg>
+                            <a href="https://www.instagram.com/mr_splik?igsh=MWg5Z3BvdmxkY3hmaA=="
+                                target="_blank">instagram.com/mr_splik</a>
+                        </div>
+                        <div class="detail-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="#6366f1">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                            <a href="https://x.com/mr_splik" target="_blank">x.com/mr_splik</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-cards reveal-right">
+                    <div class="info-card">
+                        <div class="info-card-icon">🧠</div>
+                        <h3>ML Enthusiast</h3>
+                        <p>Building intelligent systems with classification, regression, and deep learning models</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">📊</div>
+                        <h3>Data Analyst</h3>
+                        <p>Transforming raw data into meaningful insights using EDA, visualization, and statistics</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">👁</div>
+                        <h3>Computer Vision</h3>
+                        <p>Experienced with OpenCV, SAM model adaptation, and MRI medical image segmentation</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🚀</div>
+                        <h3>Quick Learner</h3>
+                        <p>Adaptable, self-motivated and always embracing new technologies and research</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SKILLS SECTION ===== -->
+    <section class="section skills-section" id="skills">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">02 / Skills</span>
+                <h2 class="section-title">Technical Arsenal</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category reveal-up">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="16 18 22 12 16 6" />
+                                <polyline points="8 6 2 12 8 18" />
+                            </svg>
+                        </div>
+                        <h3>Programming</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag tier-1">Python</span>
+                        <span class="skill-tag tier-2">Java</span>
+                        <span class="skill-tag tier-2">C</span>
+                        <span class="skill-tag tier-2">SQL</span>
+                    </div>
+                </div>
+
+                <div class="skill-category reveal-up" style="--delay:0.1s">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                            </svg>
+                        </div>
+                        <h3>Machine Learning</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag tier-1">Classification</span>
+                        <span class="skill-tag tier-1">Regression</span>
+                        <span class="skill-tag tier-2">Feature Engineering</span>
+                        <span class="skill-tag tier-2">Model Evaluation</span>
+                    </div>
+                </div>
+
+                <div class="skill-category reveal-up" style="--delay:0.2s">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="18" y1="20" x2="18" y2="10" />
+                                <line x1="12" y1="20" x2="12" y2="4" />
+                                <line x1="6" y1="20" x2="6" y2="14" />
+                            </svg>
+                        </div>
+                        <h3>Data Analytics</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag tier-1">Data Cleaning</span>
+                        <span class="skill-tag tier-1">EDA</span>
+                        <span class="skill-tag tier-2">Excel</span>
+                        <span class="skill-tag tier-2">Statistics</span>
+                    </div>
+                </div>
+
+                <div class="skill-category reveal-up" style="--delay:0.3s">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2" />
+                                <line x1="8" y1="21" x2="16" y2="21" />
+                                <line x1="12" y1="17" x2="12" y2="21" />
+                            </svg>
+                        </div>
+                        <h3>Tools & Libraries</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag tier-1">NumPy</span>
+                        <span class="skill-tag tier-1">Pandas</span>
+                        <span class="skill-tag tier-1">Scikit-learn</span>
+                        <span class="skill-tag tier-1">OpenCV</span>
+                        <span class="skill-tag tier-2">Git</span>
+                        <span class="skill-tag tier-2">Jupyter</span>
+                    </div>
+                </div>
+
+                <div class="skill-category reveal-up" style="--delay:0.4s">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z" />
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                            </svg>
+                        </div>
+                        <h3>Core Subjects</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag tier-2">Data Structures</span>
+                        <span class="skill-tag tier-2">DBMS</span>
+                        <span class="skill-tag tier-2">OS</span>
+                        <span class="skill-tag tier-2">Computer Networks</span>
+                    </div>
+                </div>
+
+                <div class="skill-progress-wrap reveal-up" style="--delay:0.5s">
+                    <h3>Proficiency</h3>
+                    <div class="skill-bars">
+                        <div class="skill-bar-item">
+                            <div class="skill-bar-label"><span>Python</span><span class="skill-pct"
+                                    data-pct="90">0%</span></div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" data-width="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-bar-label"><span>Machine Learning</span><span class="skill-pct"
+                                    data-pct="82">0%</span></div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" data-width="82"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-bar-label"><span>Data Analysis</span><span class="skill-pct"
+                                    data-pct="85">0%</span></div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" data-width="85"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-bar-label"><span>OpenCV / Computer Vision</span><span class="skill-pct"
+                                    data-pct="75">0%</span></div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" data-width="75"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-bar-label"><span>SQL & Databases</span><span class="skill-pct"
+                                    data-pct="70">0%</span></div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" data-width="70"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS SECTION ===== -->
+    <section class="section projects-section" id="projects">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">03 / Projects</span>
+                <h2 class="section-title">Featured Work</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="projects-grid">
+
+                <div class="project-card reveal-up">
+                    <div class="project-card-top">
+                        <div class="project-num">01</div>
+                        <div class="project-icon">🌍</div>
+                    </div>
+                    <h3 class="project-title">Geospatial Crop Monitoring</h3>
+                    <p class="project-desc">Developed an ML-based crop monitoring system using geospatial data and
+                        predictive modeling to analyze agricultural patterns and forecast crop health.</p>
+                    <div class="project-tags">
+                        <span>Python</span><span>ML</span><span>Geospatial</span><span>Predictive Modeling</span>
+                    </div>
+                    <div class="project-footer">
+                        <div class="project-status">
+                            <span class="status-dot"></span> Completed
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card reveal-up featured-card" style="--delay:0.1s">
+                    <div class="featured-label">⭐ Featured</div>
+                    <div class="project-card-top">
+                        <div class="project-num">02</div>
+                        <div class="project-icon">🧠</div>
+                    </div>
+                    <h3 class="project-title">Brain Tumor Segmentation using SAM</h3>
+                    <p class="project-desc">Adapted the Segment Anything Model (SAM) for MRI tumor segmentation with
+                        prompt-based implementation, achieving precise medical image analysis.</p>
+                    <div class="project-tags">
+                        <span>SAM</span><span>PyTorch</span><span>MRI</span><span>Deep
+                            Learning</span><span>OpenCV</span>
+                    </div>
+                    <div class="project-footer">
+                        <div class="project-status">
+                            <span class="status-dot"></span> Completed
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card reveal-up" style="--delay:0.2s">
+                    <div class="project-card-top">
+                        <div class="project-num">03</div>
+                        <div class="project-icon">🔬</div>
+                    </div>
+                    <h3 class="project-title">Malaria Cell Classification</h3>
+                    <p class="project-desc">Applied feature fusion techniques (HOG, LBP, GLCM descriptors) and compared
+                        multiple ML classifiers to accurately detect malaria-infected cells.</p>
+                    <div class="project-tags">
+                        <span>HOG</span><span>LBP</span><span>GLCM</span><span>Scikit-learn</span><span>Feature
+                            Fusion</span>
+                    </div>
+                    <div class="project-footer">
+                        <div class="project-status">
+                            <span class="status-dot"></span> Completed
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card reveal-up" style="--delay:0.3s">
+                    <div class="project-card-top">
+                        <div class="project-num">04</div>
+                        <div class="project-icon">👤</div>
+                    </div>
+                    <h3 class="project-title">Face Recognition System</h3>
+                    <p class="project-desc">Built a real-time face detection and recognition system using OpenCV,
+                        capable of identifying and tracking faces with high accuracy in live video streams.</p>
+                    <div class="project-tags">
+                        <span>OpenCV</span><span>Python</span><span>Real-time</span><span>Face Detection</span>
+                    </div>
+                    <div class="project-footer">
+                        <div class="project-status">
+                            <span class="status-dot"></span> Completed
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EDUCATION SECTION ===== -->
+    <section class="section education-section" id="education">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">04 / Education</span>
+                <h2 class="section-title">Academic Journey</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="timeline reveal-up">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-top">
+                            <div>
+                                <h3 class="timeline-title">Bachelor of Technology (B.Tech)</h3>
+                                <h4 class="timeline-subtitle">Computer Science Engineering — AI &amp; ML</h4>
+                                <p class="timeline-institution">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                                        <polyline points="9 22 9 12 15 12 15 22" />
+                                    </svg>
+                                    Centurion University of Technology and Management
+                                </p>
+                            </div>
+                            <div class="timeline-badge">In Progress</div>
+                        </div>
+                        <div class="timeline-meta">
+                            <span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <polyline points="12 6 12 12 16 14" />
+                                </svg>
+                                Currently in 3rd Year
+                            </span>
+                            <span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                    <circle cx="12" cy="10" r="3" />
+                                </svg>
+                                Odisha, India
+                            </span>
+                        </div>
+                        <div class="timeline-courses">
+                            <span>Algorithms</span>
+                            <span>DBMS</span>
+                            <span>Machine Learning</span>
+                            <span>Computer Vision</span>
+                            <span>OS</span>
+                            <span>Networks</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HOBBIES SECTION ===== -->
+    <section class="section hobbies-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">05 / Interests</span>
+                <h2 class="section-title">Beyond Code</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="hobbies-grid">
+                <div class="hobby-card reveal-up">
+                    <div class="hobby-icon">💻</div>
+                    <h3>Coding & Problem Solving</h3>
+                    <p>Passionate about algorithmic thinking and competitive programming challenges</p>
+                </div>
+                <div class="hobby-card reveal-up" style="--delay:0.1s">
+                    <div class="hobby-icon">📚</div>
+                    <h3>Reading Technology</h3>
+                    <p>Staying updated with the latest AI research papers and technology trends</p>
+                </div>
+                <div class="hobby-card reveal-up" style="--delay:0.2s">
+                    <div class="hobby-icon">🏋️</div>
+                    <h3>Fitness & Gym</h3>
+                    <p>Maintaining physical fitness and discipline through regular gym training</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RESUME SECTION ===== -->
+    <section class="section resume-section" id="resume">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">06 / Resume</span>
+                <h2 class="section-title">My Resume</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="resume-wrap reveal-up">
+                <div class="resume-actions">
+                    <a href="assets/resume.pdf" download="Shaswat_Pradhan_Resume.pdf" class="btn btn-primary"
+                        id="downloadResumeBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        Download Resume
+                    </a>
+                    <a href="assets/resume.pdf" target="_blank" class="btn btn-ghost" id="openResumeBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 0 2 2h3" />
+                            <polyline points="15 3 21 3 21 9" />
+                            <line x1="10" y1="14" x2="21" y2="3" />
+                        </svg>
+                        Open Fullscreen
+                    </a>
+                </div>
+                <div class="resume-viewer-frame">
+                    <div class="resume-frame-glow"></div>
+                    <iframe src="assets/resume.pdf#toolbar=0&navpanes=0&scrollbar=1" class="resume-iframe"
+                        id="resumeIframe" title="Shaswat Pradhan Resume" loading="lazy">
+                        <div class="resume-fallback">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6366f1"
+                                stroke-width="1.5">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <line x1="16" y1="13" x2="8" y2="13" />
+                                <line x1="16" y1="17" x2="8" y2="17" />
+                                <polyline points="10 9 9 9 8 9" />
+                            </svg>
+                            <p>Your browser cannot display PDF inline.</p>
+                            <a href="assets/resume.pdf" download="Shaswat_Pradhan_Resume.pdf" class="btn btn-primary"
+                                style="margin-top:16px">
+                                Download Resume
+                            </a>
+                        </div>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">06 / Contact</span>
+                <h2 class="section-title">Let's Connect</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="contact-wrap">
+                <div class="contact-info reveal-left">
+                    <p class="contact-lead">Have a project in mind or want to discuss ML opportunities? I'd love to hear
+                        from you!</p>
+                    <div class="contact-links">
+                        <a href="mailto:shaswatpradhan192@gmail.com" class="contact-link-item" id="emailLink">
+                            <div class="contact-link-icon">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                    <polyline points="22,6 12,13 2,6" />
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="contact-link-label">Email</span>
+                                <span class="contact-link-val">shaswatpradhan192@gmail.com</span>
+                            </div>
+                        </a>
+                        <a href="tel:+917326839749" class="contact-link-item" id="phoneLink">
+                            <div class="contact-link-icon">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.6 19.79 19.79 0 0 1 1.58 5 2 2 0 0 1 3.55 2.8l3-.65a2 2 0 0 1 2 1.22l1.37 3.22a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45l3.22 1.37a2 2 0 0 1 1.22 2.06z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="contact-link-label">Phone</span>
+                                <span class="contact-link-val">+91 7326839749</span>
+                            </div>
+                        </a>
+                        <a href="https://www.linkedin.com/in/shaswat-pradhan-943114335" target="_blank"
+                            class="contact-link-item" id="linkedinLink">
+                            <div class="contact-link-icon">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                                    <path
+                                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="contact-link-label">LinkedIn</span>
+                                <span class="contact-link-val">linkedin.com/in/shaswat-pradhan →</span>
+                            </div>
+                        </a>
+                        <a href="https://github.com/Shaswat192" target="_blank" class="contact-link-item"
+                            id="githubLink">
+                            <div class="contact-link-icon">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="contact-link-label">GitHub</span>
+                                <span class="contact-link-val">github.com/Shaswat192 →</span>
+                            </div>
+                        </a>
+                        <a href="https://www.instagram.com/mr_splik?igsh=MWg5Z3BvdmxkY3hmaA==" target="_blank"
+                            class="contact-link-item" id="instagramLink">
+                            <div class="contact-link-icon">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="contact-link-label">Instagram</span>
+                                <span class="contact-link-val">instagram.com/mr_splik →</span>
+                            </div>
+                        </a>
+                        <a href="https://x.com/mr_splik" target="_blank" class="contact-link-item" id="twitterLink">
+                            <div class="contact-link-icon">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                                    <path
+                                        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="contact-link-label">Twitter / X</span>
+                                <span class="contact-link-val">x.com/mr_splik →</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-form-wrap reveal-right">
+                    <form class="contact-form" id="contactForm" onsubmit="handleFormSubmit(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nameInput">Your Name</label>
+                                <input type="text" id="nameInput" placeholder="John Doe" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="emailInput">Your Email</label>
+                                <input type="email" id="emailInput" placeholder="john@example.com" required />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="subjectInput">Subject</label>
+                            <input type="text" id="subjectInput" placeholder="Project Collaboration" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="messageInput">Message</label>
+                            <textarea id="messageInput" rows="5"
+                                placeholder="Tell me about your project or opportunity..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13" />
+                                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                            </svg>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-bracket">&lt;</span>
+                    <span class="logo-name">SP</span>
+                    <span class="logo-bracket">/&gt;</span>
+                </div>
+                <p class="footer-tagline">Building the future with data &amp; intelligence.</p>
+                <div class="footer-socials">
+                    <a href="https://www.linkedin.com/in/shaswat-pradhan-943114335" target="_blank"
+                        class="footer-social-link" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path
+                                d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
+                        </svg>
+                    </a>
+                    <a href="https://github.com/Shaswat192" target="_blank" class="footer-social-link"
+                        aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/mr_splik?igsh=MWg5Z3BvdmxkY3hmaA==" target="_blank"
+                        class="footer-social-link" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                        </svg>
+                    </a>
+                    <a href="https://x.com/mr_splik" target="_blank" class="footer-social-link"
+                        aria-label="Twitter / X">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path
+                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
+                    </a>
+                </div>
+                <p class="footer-copy">© 2025 Shaswat Pradhan. Crafted with ❤️ and Python.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== TOAST NOTIFICATION ===== -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
